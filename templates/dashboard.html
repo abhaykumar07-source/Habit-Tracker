@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="position: absolute; top: 15px; right: 15px; display: flex; align-items: center; gap: 10px; z-index: 100;">
+        <a href="/dashboard" class="nav-btn">DASHBOARD 🏠</a>
+        <a href="/reports" class="nav-btn">REPORTS 📊</a>
+        <button onclick="toggleDarkMode()" class="theme-toggle" id="theme-btn" title="Toggle Dark/Light Mode">☀️</button>
+    </div>
+
+    <div class="header">
+        <h2 style="letter-spacing: 0.5px;">Hello, {{ username }}!</h2>
+        <p style="font-size: 0.8rem; opacity: 0.8; margin-top: -10px; font-weight: 400;">{{ date }}</p>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-info">
+            <span style="font-weight: 600;">Daily Goal</span>
+            <span style="font-weight: 600;">{{ progress }}%</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-fill" style="width: {{ progress }}%;"></div>
+        </div>
+    </div>
+
+    <form action="/add" method="POST" class="add-habit-form">
+        <input type="text" name="habit" id="habit-input" placeholder="What's next? (e.g. Study)" 
+               required autocomplete="off">
+        <button type="submit">Add</button>
+    </form>
+
+    <div class="habit-list">
+        {% for habit in habits %}
+        <div class="habit-item">
+            <div class="habit-left" style="flex: 1; display: flex; align-items: center; gap: 12px;">
+                <a href="/toggle/{{ habit['id'] }}" 
+                   class="complete-btn {{ 'checked' if habit['status'] == 1 }}" 
+                   style="text-decoration: none;">
+                    {% if habit['status'] == 1 %}✓{% endif %}
+                </a>
+                
+                <div style="display: flex; flex-direction: column;">
+                    <span class="habit-name {{ 'habit-done' if habit['status'] == 1 }}">
+                        {{ habit['name'] }}
+                    </span>
+                    {% if habit['streak'] > 0 %}
+                    <span style="font-size: 0.7rem; color: #fbbf24; font-weight: 600; margin-top: 2px;">
+                        🔥 {{ habit['streak'] }} Day Streak
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <a href="/delete/{{ habit['id'] }}" 
+               class="delete-btn" 
+               onclick="return confirm('Remove this habit?')">
+               DELETE
+            </a>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 30px; opacity: 0.6; font-style: italic; font-size: 0.9rem;">
+            Your list is empty. Add a habit to start!
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+        <a href="/logout" style="color: #ff4d4d; font-size: 0.8rem; text-decoration: none; font-weight: 600; opacity: 0.8; letter-spacing: 1px;">
+            LOGOUT 🚪
+        </a>
+    </div>
+</div>
+
+<script>
+    const body = document.body;
+    const btn = document.getElementById('theme-btn');
+
+    // Theme initialization
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        btn.innerText = "🌙";
+    }
+
+    function toggleDarkMode() {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            btn.innerText = "🌙";
+        } else {
+            localStorage.setItem('theme', 'light');
+            btn.innerText = "☀️";
+        }
+    }
+</script>
+{% endblock %}

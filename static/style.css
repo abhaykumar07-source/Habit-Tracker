@@ -1,0 +1,145 @@
+/* Google Font: Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    --glass-bg: rgba(255, 255, 255, 0.4); 
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --text-main: #2d3436;
+    --accent-green: #27ae60;
+    --accent-red: #e74c3c;
+    --item-bg: rgba(255, 255, 255, 0.6);
+    --input-bg: rgba(255, 255, 255, 0.8);
+}
+
+/* DARK MODE OVERRIDES */
+body.dark-mode {
+    --primary-gradient: linear-gradient(135deg, #1e272e 0%, #0f0f0f 100%);
+    --glass-bg: rgba(0, 0, 0, 0.6); 
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --item-bg: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    color: var(--text-main);
+    transition: background 0.3s ease;
+}
+
+.container {
+    width: 650px;
+    padding: 20px 35px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+/* Navigation Buttons (Black Font Style) */
+.nav-btn {
+    background: rgba(0, 0, 0, 0.05);
+    color: #000000 !important; /* Always Black as requested */
+    padding: 8px 18px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+/* Dark mode mein nav-btn text white ho jayega readability ke liye */
+body.dark-mode .nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Add Habit Form */
+.add-habit-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#habit-input {
+    flex: 5;
+    height: 45px;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0 20px;
+    color: var(--text-main);
+    outline: none;
+}
+
+.add-habit-form button {
+    flex: 1;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Habit Items */
+.habit-item {
+    background: var(--item-bg);
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.complete-btn {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--accent-green);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: transparent;
+    background: white;
+}
+
+.complete-btn.checked {
+    background: var(--accent-green);
+    color: white;
+}
+
+/* Delete Button */
+.delete-btn {
+    color: var(--accent-red);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}

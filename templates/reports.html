@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="text-align: center;">
+    <div class="header" style="justify-content: center; margin-bottom: 30px;">
+        <h2 style="font-weight: 600; letter-spacing: 1px; margin: 0;">MY PROGRESS 📊</h2>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px;">
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 1px solid var(--glass-border);">
+            <h1 style="margin: 0; font-size: 2.2rem; color: var(--accent-green);">{{ total }}</h1>
+            <p style="margin: 5px 0 0; font-size: 0.85rem; opacity: 0.8; text-transform: uppercase;">Total Habits</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 1px solid var(--glass-border);">
+            <h1 style="margin: 0; font-size: 2.2rem; color: #fbbf24;">🔥 {{ best_streak }}</h1>
+            <p style="margin: 5px 0 0; font-size: 0.85rem; opacity: 0.8; text-transform: uppercase;">Best Streak</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; border: 1px solid var(--glass-border);">
+            <h1 style="margin: 0; font-size: 2.2rem; color: #6366f1;">{{ completed }}</h1>
+            <p style="margin: 5px 0 0; font-size: 0.85rem; opacity: 0.8; text-transform: uppercase;">Done Today</p>
+        </div>
+
+    </div>
+
+    <div style="margin-top: 10px;">
+        <a href="/dashboard" style="display: inline-block; width: 100%; padding: 12px; background: rgba(255,255,255,0.2); color: white; text-decoration: none; border-radius: 10px; font-weight: 600; transition: 0.3s; border: 1px solid var(--glass-border); box-sizing: border-box;">
+            ← BACK TO DASHBOARD
+        </a>
+    </div>
+</div>
+
+<script>
+// Theme support
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+</script>
+{% endblock %}
